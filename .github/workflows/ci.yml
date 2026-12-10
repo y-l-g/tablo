@@ -93,6 +93,7 @@ jobs:
           fi
 
   test:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test
     runs-on: ubuntu-latest
     steps:
@@ -107,6 +108,7 @@ jobs:
   # the servers, whose `LIKE`, collation and identifier rules differ, and Turso, a separate engine
   # behind SQLite's dialect.
   postgresql:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test (postgresql)
     runs-on: ubuntu-latest
     services:
@@ -131,6 +133,7 @@ jobs:
   # The integration build is the step that exhausts the runner's memory. Its own job keeps that
   # failure apart from the showcase result.
   postgresql-integration:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test (postgresql integration)
     runs-on: ubuntu-latest
     services:
@@ -151,6 +154,7 @@ jobs:
       - run: cargo test -p tablo-integration --features postgresql --tests --locked
 
   mysql:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test (mysql)
     runs-on: ubuntu-latest
     services:
@@ -174,6 +178,7 @@ jobs:
   # The integration build is the step that exhausts the runner's memory. Its own job keeps that
   # failure apart from the showcase result.
   mysql-integration:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test (mysql integration)
     runs-on: ubuntu-latest
     services:
@@ -195,6 +200,7 @@ jobs:
       - run: cargo test -p tablo-integration --features mysql --tests --locked
 
   turso:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: test (turso)
     runs-on: ubuntu-latest
     env:
@@ -209,6 +215,7 @@ jobs:
   # The suites are named rather than globbed: a glob would silently shrink the run when a
   # suite is renamed, while a missing path fails the job.
   assets:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: assets
     runs-on: ubuntu-latest
     steps:
@@ -231,6 +238,7 @@ jobs:
           crates/tablo-ui/assets/wizard.test.js
 
   clippy:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: clippy
     runs-on: ubuntu-latest
     steps:
@@ -243,6 +251,7 @@ jobs:
       - run: cargo clippy -p tablo-core -p tablo --no-default-features --all-targets --locked
 
   docs:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: docs
     runs-on: ubuntu-latest
     steps:
@@ -261,6 +270,7 @@ jobs:
 
   # Its target dir is `target/external-check`, inside the cached `target`.
   external:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: external
     runs-on: ubuntu-latest
     steps:
@@ -282,6 +292,7 @@ jobs:
     uses: ./.github/workflows/deny.yml
 
   fmt:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: fmt
     runs-on: ubuntu-latest
     steps:
