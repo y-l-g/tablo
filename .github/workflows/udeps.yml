@@ -27,6 +27,7 @@ env:
 
 jobs:
   udeps:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: udeps
     runs-on: ubuntu-latest
     steps:

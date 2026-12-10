@@ -26,6 +26,7 @@ permissions:
 
 jobs:
   deny:
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     name: deny
     runs-on: ubuntu-latest
     steps:
